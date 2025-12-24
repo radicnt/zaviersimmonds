@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAVIER SIMMONDS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Bebas+Neue&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --paper: #f5f0e8;
+            --ink: #1a1a1a;
+            --red: #e63946;
+            --blue: #457b9d;
+            --yellow: #f4d35e;
+            --green: #2a9d8f;
+            --cork: #c9b896;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background: var(--cork);
+            background-image: 
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.15'/%3E%3C/svg%3E");
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--ink);
+        }
+
+        /* ==================== LAYOUT ==================== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 0.4em;
+            color: rgba(0,0,0,0.25);
+            margin-bottom: 30px;
+            padding-left: 10px;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 60px;
+            align-items: start;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* ==================== INTRO CARD ==================== */
+        .intro-card {
+            background: linear-gradient(145deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 12px;
+            padding: 35px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            transform: rotate(-1deg);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .intro-card:hover {
+            transform: rotate(0deg) translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+        }
+
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(230, 57, 70, 0.1) 0%, transparent 60%);
+        }
+
+        .intro-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 10px;
+        }
+
+        .intro-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.2rem;
+            letter-spacing: 0.03em;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .intro-location {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .intro-bio {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .intro-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .intro-link {
+            font-size: 0.7rem;
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .intro-link:hover {
+            background: var(--red);
+            border-color: var(--red);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== NOTEBOOK ==================== */
+        .notebook {
+            background: white;
+            background-image: 
+                linear-gradient(#e8e8e8 1px, transparent 1px),
+                linear-gradient(90deg, transparent 45px, #ffcccb 45px, #ffcccb 46px, transparent 46px);
+            background-size: 100% 28px, 100% 100%;
+            padding: 25px 25px 30px 60px;
+            box-shadow: 6px 6px 20px rgba(0,0,0,0.15);
+            position: relative;
+            transform: rotate(1deg);
+            transition: transform 0.3s ease;
+        }
+
+        .notebook:hover {
+            transform: rotate(0deg);
+        }
+
+        .notebook::before {
+            content: '';
+            position: absolute;
+            left: 22px;
+            top: 15px;
+            bottom: 15px;
+            width: 3px;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 6px,
+                #555 6px,
+                #555 8px
+            );
+            border-radius: 2px;
+        }
+
+        .notebook-pin {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #c0392b);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .notebook-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--ink);
+        }
+
+        .notebook-content {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            line-height: 2.15;
+            color: #333;
+        }
+
+        .notebook-content strong {
+            color: var(--red);
+        }
+
+        /* ==================== STICKY NOTES ==================== */
+        .sticky {
+            padding: 25px 20px 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.25rem;
+            line-height: 1.5;
+            color: var(--ink);
+            box-shadow: 4px 4px 15px rgba(0,0,0,0.15);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .sticky:hover {
+            transform: scale(1.02) rotate(0deg) !important;
+            box-shadow: 6px 6px 20px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .sticky::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 20px;
+            background: rgba(0,0,0,0.08);
+            border-radius: 0 0 3px 3px;
+        }
+
+        .sticky.yellow { background: linear-gradient(135deg, #fff9b1 0%, #fff176 100%); transform: rotate(-2deg); }
+        .sticky.pink { background: linear-gradient(135deg, #ffb1c1 0%, #f48fb1 100%); transform: rotate(1deg); }
+        .sticky.blue { background: linear-gradient(135deg, #b1e5ff 0%, #81d4fa 100%); transform: rotate(-1deg); }
+        .sticky.green { background: linear-gradient(135deg, #b1ffb4 0%, #a5d6a7 100%); transform: rotate(2deg); }
+        .sticky.orange { background: linear-gradient(135deg, #ffd4a3 0%, #ffcc80 100%); transform: rotate(-1deg); }
+
+        .sticky-title {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        /* ==================== SKILLS GRID ==================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .index-card {
+            background: white;
+            background-image: linear-gradient(transparent 26px, #ddd 26px, #ddd 27px, transparent 27px);
+            background-size: 100% 28px;
+            padding: 15px 25px 25px;
+            box-shadow: 4px 5px 15px rgba(0,0,0,0.12);
+            border-top: 5px solid var(--red);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .index-card:nth-child(1) { transform: rotate(-1deg); border-top-color: var(--red); }
+        .index-card:nth-child(2) { transform: rotate(0.5deg); border-top-color: var(--blue); }
+        .index-card:nth-child(3) { transform: rotate(-0.5deg); border-top-color: var(--green); }
+
+        .index-card:hover {
+            transform: rotate(0deg) translateY(-5px);
+            box-shadow: 6px 8px 25px rgba(0,0,0,0.18);
+        }
+
+        .index-card-pin {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .index-card:nth-child(1) .index-card-pin { background: radial-gradient(circle at 30% 30%, #74b9ff, #0984e3); }
+        .index-card:nth-child(2) .index-card-pin { background: radial-gradient(circle at 30% 30%, #55efc4, #00b894); }
+        .index-card:nth-child(3) .index-card-pin { background: radial-gradient(circle at 30% 30%, #ffeaa7, #fdcb6e); }
+
+        .index-card-header {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: inherit;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .index-card:nth-child(1) .index-card-header { color: var(--red); }
+        .index-card:nth-child(2) .index-card-header { color: var(--blue); }
+        .index-card:nth-child(3) .index-card-header { color: var(--green); }
+
+        .index-card-content {
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #333;
+        }
+
+        /* ==================== PROJECTS GRID ==================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Folder Style */
+        .folder {
+            background: #f5e6c8;
+            border-radius: 4px 20px 4px 4px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .folder:hover {
+            transform: translateY(-8px) rotate(0deg) !important;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .folder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90px;
+            height: 22px;
+            background: #e8d4a8;
+            border-radius: 4px 4px 0 0;
+            transform: translateY(-11px);
+        }
+
+        .folder:nth-child(odd) { transform: rotate(-1deg); }
+        .folder:nth-child(even) { transform: rotate(0.5deg); }
+
+        .folder-pin {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            z-index: 5;
+        }
+
+        .folder:nth-child(4n+1) .folder-pin { background: radial-gradient(circle at 30% 30%, #ff6b6b, #c0392b); }
+        .folder:nth-child(4n+2) .folder-pin { background: radial-gradient(circle at 30% 30%, #74b9ff, #0984e3); }
+        .folder:nth-child(4n+3) .folder-pin { background: radial-gradient(circle at 30% 30%, #55efc4, #00b894); }
+        .folder:nth-child(4n) .folder-pin { background: radial-gradient(circle at 30% 30%, #ffeaa7, #fdcb6e); }
+
+        .folder-content {
+            padding: 25px 20px 20px;
+        }
+
+        .folder-category {
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 6px;
+        }
+
+        .folder-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .folder-desc {
+            font-family: 'Caveat', cursive;
+            font-size: 1.15rem;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .folder-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .folder-tag {
+            font-size: 0.6rem;
+            padding: 5px 10px;
+            background: rgba(0,0,0,0.06);
+            border-radius: 4px;
+            color: #666;
+        }
+
+        .folder-link {
+            font-size: 0.7rem;
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Polaroid Style */
+        .polaroid {
+            background: white;
+            padding: 12px 12px 50px 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .polaroid:hover {
+            transform: translateY(-8px) rotate(0deg) !important;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .polaroid:nth-child(odd) { transform: rotate(1deg); }
+        .polaroid:nth-child(even) { transform: rotate(-1.5deg); }
+
+        .polaroid-pin {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            z-index: 5;
+        }
+
+        .polaroid:nth-child(4n+1) .polaroid-pin { background: radial-gradient(circle at 30% 30%, #ff6b6b, #c0392b); }
+        .polaroid:nth-child(4n+2) .polaroid-pin { background: radial-gradient(circle at 30% 30%, #74b9ff, #0984e3); }
+        .polaroid:nth-child(4n+3) .polaroid-pin { background: radial-gradient(circle at 30% 30%, #55efc4, #00b894); }
+        .polaroid:nth-child(4n) .polaroid-pin { background: radial-gradient(circle at 30% 30%, #ffeaa7, #fdcb6e); }
+
+        .polaroid-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .polaroid-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 3px,
+                    rgba(255,255,255,0.02) 3px,
+                    rgba(255,255,255,0.02) 6px
+                );
+        }
+
+        .polaroid-image .icon {
+            font-size: 3rem;
+            filter: drop-shadow(0 2px 10px rgba(0,0,0,0.3));
+        }
+
+        .polaroid-label {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: var(--ink);
+            text-align: center;
+        }
+
+        .polaroid-category {
+            font-size: 0.55rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #999;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        /* ==================== EXTRAS ROW ==================== */
+        .extras-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* Cassette */
+        .cassette {
+            background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+            transform: rotate(-1deg);
+            transition: transform 0.3s ease;
+        }
+
+        .cassette:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .cassette-label {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8e0d0 100%);
+            height: 80px;
+            border-radius: 5px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #ddd;
+        }
+
+        .cassette-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.12em;
+            color: var(--ink);
+        }
+
+        .cassette-subtitle {
+            font-size: 0.55rem;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        .cassette-wheels {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+        }
+
+        .cassette-wheel {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #111 0%, #333 100%);
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 8s linear infinite;
+        }
+
+        .cassette:hover .cassette-wheel {
+            animation-duration: 2s;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cassette-wheel::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #555;
+            border-radius: 2px;
+        }
+
+        /* Newspaper */
+        .newspaper {
+            background: #faf7f2;
+            padding: 22px;
+            box-shadow: 5px 5px 18px rgba(0,0,0,0.12);
+            transform: rotate(0.5deg);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .newspaper:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .newspaper-pin {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #636e72, #2d3436);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .newspaper-header {
+            font-family: 'Instrument Serif', serif;
+            font-size: 0.5rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #999;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .newspaper-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.35rem;
+            line-height: 1.25;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .newspaper-content {
+            font-family: 'Instrument Serif', serif;
+            font-size: 0.8rem;
+            line-height: 1.65;
+            color: #444;
+        }
+
+        /* Floppy */
+        .floppy {
+            width: 100%;
+            max-width: 180px;
+            aspect-ratio: 1/1.1;
+            background: linear-gradient(180deg, #222 0%, #111 100%);
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            position: relative;
+            transform: rotate(2deg);
+            transition: transform 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .floppy:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .floppy-shutter {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 65%;
+            height: 20%;
+            background: #444;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .floppy-label {
+            background: white;
+            height: 55%;
+            margin-top: 25%;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .floppy-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
+            color: var(--ink);
+            text-align: center;
+        }
+
+        .floppy-subtext {
+            font-size: 0.5rem;
+            color: #666;
+            text-align: center;
+            margin-top: 3px;
+        }
+
+        .floppy-corner {
+            position: absolute;
+            bottom: 8%;
+            right: 8%;
+            width: 15%;
+            aspect-ratio: 1;
+            background: #333;
+            border-radius: 50%;
+        }
+
+        /* ==================== CONTACT SECTION ==================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .ticket {
+            background: linear-gradient(90deg, var(--red) 0%, #c0392b 100%);
+            border-radius: 8px;
+            display: flex;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ticket:nth-child(2) { background: linear-gradient(90deg, var(--blue) 0%, #2980b9 100%); }
+        .ticket:nth-child(3) { background: linear-gradient(90deg, #5865F2 0%, #4752c4 100%); }
+        .ticket:nth-child(4) { background: linear-gradient(90deg, var(--green) 0%, #1e8449 100%); }
+
+        .ticket:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        .ticket::before,
+        .ticket::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--cork);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .ticket::before { left: -8px; }
+        .ticket::after { right: -8px; }
+
+        .ticket-main {
+            flex: 1;
+            padding: 15px 20px;
+            border-right: 2px dashed rgba(255,255,255,0.25);
+        }
+
+        .ticket-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            color: white;
+            letter-spacing: 0.08em;
+        }
+
+        .ticket-subtitle {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.8);
+            margin-top: 2px;
+        }
+
+        .ticket-link {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.6rem;
+            color: white;
+            text-decoration: none;
+            background: rgba(0,0,0,0.2);
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .ticket-link:hover {
+            background: rgba(0,0,0,0.4);
+        }
+
+        .ticket-stub {
+            width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ticket-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            color: white;
+            writing-mode: vertical-rl;
+            opacity: 0.7;
+        }
+
+        /* ==================== FOOTER STICKIES ==================== */
+        .footer-stickies {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .footer-stickies .sticky {
+            flex: 0 0 200px;
+        }
+
+        /* ==================== MODAL ==================== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: white;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .modal-header {
+            padding: 30px 30px 0;
+        }
+
+        .modal-category {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 5px;
+        }
+
+        .modal-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            color: var(--ink);
+        }
+
+        .modal-body {
+            padding: 20px 30px 30px;
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        .modal-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .modal-tag {
+            font-size: 0.7rem;
+            padding: 6px 14px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            color: #555;
+        }
+
+        .modal-link {
+            display: inline-block;
+            padding: 14px 28px;
+            background: var(--red);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .modal-link:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #e0e0e0;
+            transform: rotate(90deg);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-name {
+                font-size: 2.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .intro-card {
+                padding: 25px;
+            }
+
+            .intro-name {
+                font-size: 2rem;
+            }
+
+            .extras-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-stickies {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-stickies .sticky {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal -->
+    <div class="overlay" id="overlay"></div>
+    <div class="modal" id="modal">
+        <button class="modal-close" id="modalClose">×</button>
+        <div class="modal-header">
+            <div class="modal-category" id="modalCategory"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+        </div>
+        <div class="modal-body">
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="modal-tags" id="modalTags"></div>
+            <a href="#" class="modal-link" id="modalLink" target="_blank">View Project →</a>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- ==================== HERO ==================== -->
+        <section class="hero">
+            <div class="hero-left">
+                <div class="intro-card">
+                    <div class="intro-label">Developer & Creator</div>
+                    <div class="intro-name">ZAVIER SIMMONDS</div>
+                    <div class="intro-location">📍 ontario, canada</div>
+                    <div class="intro-bio">
+                        i build roblox and browser games, websites, bots, digital experiences, or whatever my heart desires, and i do it to its fullest. i’m obsessed with perfection and bringing my own ideals to life. whenever a digital creation i make feels soulless, i strip it down and rebuild it all over again, just to reach the level of perfection i’m after.
+                    </div>
+<div class="intro-links">
+  <a href="mailto:zavierganymede@gmail.com" class="intro-link">📧 email</a>
+  <a href="https://github.com/YOUR_USERNAME" class="intro-link">🐙 github</a>
+  <a href="https://x.com/YOUR_USERNAME" class="intro-link">🐦 twitter</a>
+  <a href="https://discord.com/users/1352923281342205982" class="intro-link">💬 discord</a>
+    <a href="https://www.roblox.com/users/1442684601/profile" class="intro-link">💬 roblox</a>
+</div>
+
+                </div>
+
+                <div class="sticky yellow">
+                    <div class="sticky-title">🟢 status:</div>
+                    open to projects.<br>
+                    if you’ve got something cool, i’m probably down.
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="notebook">
+                    <div class="notebook-pin"></div>
+                    <div class="notebook-title">ABOUT ME</div>
+<div class="notebook-content">
+  i started coding almost <strong>five years ago</strong>, when i was <strong>12</strong>.<br>
+  it began in roblox studio. i was fascinated by the fact that i could build something from nothing — that an empty space could turn into a world just by messing with it long enough.
+  <br><br>
+
+  at first, i was only a builder. placing parts, shaping environments, making things look right. i made a few games that way before i ever touched scripting. when i finally did, everything changed. i wasn’t just building anymore — i was deciding how things behaved, how they felt, how they responded.
+  <br><br>
+
+  that sense of control is what pulled me in. the idea that a thought could turn into something real if i kept pushing it.
+  <br><br>
+
+  ever since then, i’ve been chasing that feeling through everything i make — games, websites, bots, systems. i care about the <strong>details</strong>. the feel of movement. the snap of a ui. the little things you don’t consciously notice, but would miss if they were gone.
+  <br><br>
+
+  i didn’t get into coding to follow a path.<br>
+  i got into it because i was <strong>fascinated</strong> — and i still am.
+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SKILLS ==================== -->
+        <section>
+            <div class="section-title">Skills</div>
+            <div class="skills-grid">
+                <div class="index-card">
+                    <div class="index-card-pin"></div>
+                    <div class="index-card-header">🎮 Game Development</div>
+                    <div class="index-card-content">
+                        • roblox studio & lua scripting<br>
+                        • browser games (three.js, canvas)<br>
+                        • movement, physics, game feel<br>
+                        • classic + retro aesthetics done right
+                    </div>
+                </div>
+
+                <div class="index-card">
+                    <div class="index-card-pin"></div>
+                    <div class="index-card-header">💻 Web Development</div>
+                    <div class="index-card-content">
+                        • react, next.js, node.js<br>
+                        • html / css / javascript<br>
+                        • three.js, webgl, animations<br>
+                        • apis, backend, databases
+                    </div>
+                </div>
+
+                <div class="index-card">
+                    <div class="index-card-pin"></div>
+                    <div class="index-card-header">🤖 Bots & Automation</div>
+                    <div class="index-card-content">
+                        • discord.js / discord.py bots<br>
+                        • python automation<br>
+                        • api integrations<br>
+                        • making boring stuff automatic
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EXTRAS ==================== -->
+        <section>
+            <div class="extras-grid">
+                <div class="cassette">
+                    <div class="cassette-label">
+                        <div class="cassette-title">DEVLOG MIXTAPE</div>
+                        <div class="cassette-subtitle">thoughts · tutorials · stuff i feel like sharing
+coming soon (probably)</div>
+                    </div>
+                    <div class="cassette-wheels">
+                        <div class="cassette-wheel"></div>
+                        <div class="cassette-wheel"></div>
+                    </div>
+                </div>
+
+                <div class="newspaper">
+                    <div class="newspaper-pin"></div>
+                    <div class="newspaper-header">The Developer Gazette • 2024</div>
+                    <div class="newspaper-title">"Canadian Dev Actually Finishes Projects"</div>
+                    <div class="newspaper-content">
+                        in a shocking turn of events,
+one developer commits to an idea and doesn’t abandon it halfway through.
+
+sources say the code is “surprisingly solid”
+and “only mildly held together by duct tape.”
+                    </div>
+                </div>
+
+                <div class="floppy">
+                    <div class="floppy-shutter"></div>
+                    <div class="floppy-label">
+                        <div class="floppy-text">Source Code</div>
+                        <div class="floppy-subtext">Handle with care</div>
+                    </div>
+                    <div class="floppy-corner"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PROJECTS ==================== -->
+        <section>
+            <div class="section-title">Projects (20)</div>
+            <div class="projects-grid">
+                
+                <!-- Project 1 -->
+                <div class="folder project-item" data-category="Roblox Game" data-title="Project 1" data-desc="A detailed description of this Roblox game. What it does, what makes it special, the challenges you faced building it, and what you learned." data-tags="Lua,Roblox Studio,DataStore" data-link="#">
+                    <div class="folder-pin"></div>
+                    <div class="folder-content">
+                        <div class="folder-category">Roblox Game</div>
+                        <div class="folder-title">Project 1</div>
+                        <div class="folder-desc">Short description of what this project is and why it's cool.</div>
+                        <div class="folder-tags">
+                            <span class="folder-tag">Lua</span>
+                            <span class="folder-tag">Roblox</span>
+                        </div>
+                        <span class="folder-link">Click for details →</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="folder project-item" data-category="Website" data-title="Project 2" data-desc="A detailed description of this website project. The tech stack, design decisions, and interesting problems solved." data-tags="React,Next.js,Tailwind" data-link="#">
+                    <div class="folder-pin"></div>
+                    <div class="folder-content">
+                        <div class="folder-category">Website</div>
+                        <div class="folder-title">Project 2</div>
+                        <div class="folder-desc">A web project with cool features and clean design.</div>
+                        <div class="folder-tags">
+                            <span class="folder-tag">React</span>
+                            <span class="folder-tag">Next.js</span>
+                        </div>
+                        <span class="folder-link">Click for details →</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="folder project-item" data-category="Discord Bot" data-title="Project 3" data-desc="A Discord bot with useful commands and features. What servers use it, what problem it solves." data-tags="Discord.js,Node.js,MongoDB" data-link="#">
+                    <div class="folder-pin"></div>
+                    <div class="folder-content">
+                        <div class="folder-category">Discord Bot</div>
+                        <div class="folder-title">Project 3</div>
+                        <div class="folder-desc">A bot that does useful things for Discord servers.</div>
+                        <div class="folder-tags">
+                            <span class="folder-tag">Discord.js</span>
+                            <span class="folder-tag">Node.js</span>
+                        </div>
+                        <span class="folder-link">Click for details →</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="folder project-item" data-category="Browser Game" data-title="Project 4" data-desc="A browser-based game. The gameplay, tech used, and what makes it fun." data-tags="JavaScript,Three.js,WebGL" data-link="#">
+                    <div class="folder-pin"></div>
+                    <div class="folder-content">
+                        <div class="folder-category">Browser Game</div>
+                        <div class="folder-title">Project 4</div>
+                        <div class="folder-desc">A browser-based game with smooth mechanics.</div>
+                        <div class="folder-tags">
+                            <span class="folder-tag">JavaScript</span>
+                            <span class="folder-tag">Three.js</span>
+                        </div>
+                        <span class="folder-link">Click for details →</span>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="folder project-item" data-category="Roblox Game" data-title="Project 5" data-desc="Another Roblox game with unique features and gameplay." data-tags="Lua,Roblox,TweenService" data-link="#">
+                    <div class="folder-pin"></div>
+                    <div class="folder-content">
+                        <div class="folder-category">Roblox Game</div>
+                        <div class="folder-title">Project 5</div>
+                        <div class="folder-desc">Classic style game with modern features.</div>
+                        <div class="folder-tags">
+                            <span class="folder-tag">Lua</span>
+                            <span class="folder-tag">Roblox</span>
+                        </div>
+                        <span class="folder-link">Click for details →</span>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="folder project-item" data-category="Tool / Utility" data-title="Project 6" data-desc="A useful tool that automates something or solves a problem." data-tags="Python,CLI,Automation" data-link="#">
+                    <div class="folder-pin"></div>
+                    <div class="folder-content">
+                        <div class="folder-category">Tool / Utility</div>
+                        <div class="folder-title">Project 6</div>
+                        <div class="folder-desc">A handy tool that automates boring stuff.</div>
+                        <div class="folder-tags">
+                            <span class="folder-tag">Python</span>
+                            <span class="folder-tag">CLI</span>
+                        </div>
+                        <span class="folder-link">Click for details →</span>
+                    </div>
+                </div>
+
+                <!-- Projects 7-20 as Polaroids -->
+
+<div class="polaroid project-item"
+     data-category="Roblox Psychological Game"
+     data-title="Zireav's Life"
+     data-desc="you play as Zireav, a seemingly normal teenager who spends most of his time in his room doing whatever teenagers do, avoiding the outside world and slowly getting lost inside his own head. Zireav’s life is a quiet, atmospheric experience focused on memory, isolation, and the subtle weight of everyday thoughts. the world may feel familiar at first, but something is always slightly off, you begin to find stuff, and reality doesn’t always behave the way it should. originally started in december 2024, the game is now being rebuilt as a remastered version, refining its ideas and stripping away old code to become what it was always meant to be. the project is still in development, so expect unfinished areas, dead ends, and moments that feel intentionally unresolved.
+     data-link="#">
+
+  <div class="polaroid-pin"></div>
+
+  <div class="polaroid-image">
+    <img src="images/project7.png" alt="Project 7">
+  </div>
+
+  <div class="polaroid-label">Zireav's Life</div>
+  <div class="polaroid-category">LUA</div>
+</div>
+
+
+<div class="polaroid project-item"
+     data-category="Roblox Automated SF Game"
+     data-title="SWORDSPIRE: Duels"
+     data-desc="swordspire: duels is an automated sword fighting game built entirely around 1v1 combat. it’s derived from my original game, swordspire, which focuses on free-for-all gameplay, while this version strips everything down to pure duels. matches run through automated systems, letting players jump straight into fights with no setup or waiting. the game includes a cosmetic sword shop and an equip system for customization without affecting balance. the core idea was heavily inspired by custom duels and auto duels, refined into a fast, focused, and consistent dueling experience. 
+     data-link="#">
+
+  <div class="polaroid-pin"></div>
+
+  <div class="polaroid-image">
+    <img src="images/project8.png" alt="Project 8">
+  </div>
+
+  <div class="polaroid-label">SWORDSPIRE: Duels</div>
+  <div class="polaroid-category">LUA</div>
+</div>
+
+                <div class="polaroid project-item" data-category="Bot" data-title="Project 9" data-desc="Description for project 9." data-tags="Python,Discord.py" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">🤖</span></div>
+                    <div class="polaroid-label">Project 9</div>
+                    <div class="polaroid-category">Bot</div>
+                </div>
+
+                <div class="polaroid project-item" data-category="Game" data-title="Project 10" data-desc="Description for project 10." data-tags="JavaScript,Canvas" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">🎮</span></div>
+                    <div class="polaroid-label">Project 10</div>
+                    <div class="polaroid-category">Game</div>
+                </div>
+
+                <div class="polaroid project-item" data-category="Website" data-title="Project 11" data-desc="Description for project 11." data-tags="HTML,CSS,JS" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">💻</span></div>
+                    <div class="polaroid-label">Project 11</div>
+                    <div class="polaroid-category">Website</div>
+                </div>
+
+                <div class="polaroid project-item" data-category="Roblox Game" data-title="Project 12" data-desc="Description for project 12." data-tags="Lua,Roblox" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">🏰</span></div>
+                    <div class="polaroid-label">Project 12</div>
+                    <div class="polaroid-category">Roblox Game</div>
+                </div>
+
+                <div class="polaroid project-item" data-category="Bot" data-title="Project 13" data-desc="Description for project 13." data-tags="Discord.js,API" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">⚡</span></div>
+                    <div class="polaroid-label">Project 13</div>
+                    <div class="polaroid-category">Bot</div>
+                </div>
+
+                <div class="polaroid project-item" data-category="Game" data-title="Project 14" data-desc="Description for project 14." data-tags="Unity,C#" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">🕹️</span></div>
+                    <div class="polaroid-label">Project 14</div>
+                    <div class="polaroid-category">Game</div>
+                </div>
+
+                <div class="polaroid project-item" data-category="Website" data-title="Project 15" data-desc="Description for project 15." data-tags="Vue,Firebase" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">🚀</span></div>
+                    <div class="polaroid-label">Project 15</div>
+                    <div class="polaroid-category">Website</div>
+                </div>
+
+                <div class="polaroid project-item" data-category="Tool" data-title="Project 16" data-desc="Description for project 16." data-tags="Python,Automation" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">🔧</span></div>
+                    <div class="polaroid-label">Project 16</div>
+                    <div class="polaroid-category">Tool</div>
+                </div>
+
+                <div class="polaroid project-item" data-category="Roblox Game" data-title="Project 17" data-desc="Description for project 17." data-tags="Lua,Roblox" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">🎯</span></div>
+                    <div class="polaroid-label">Project 17</div>
+                    <div class="polaroid-category">Roblox Game</div>
+                </div>
+
+                <div class="polaroid project-item" data-category="Website" data-title="Project 18" data-desc="Description for project 18." data-tags="React,TypeScript" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">✨</span></div>
+                    <div class="polaroid-label">Project 18</div>
+                    <div class="polaroid-category">Website</div>
+                </div>
+
+                <div class="polaroid project-item" data-category="Bot" data-title="Project 19" data-desc="Description for project 19." data-tags="Python,API" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">🔮</span></div>
+                    <div class="polaroid-label">Project 19</div>
+                    <div class="polaroid-category">Bot</div>
+                </div>
+
+                <div class="polaroid project-item" data-category="Game" data-title="Project 20" data-desc="Description for project 20." data-tags="JavaScript,WebGL" data-link="#">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-image"><span class="icon">🎪</span></div>
+                    <div class="polaroid-label">Project 20</div>
+                    <div class="polaroid-category">Game</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT ==================== -->
+        <section>
+            <div class="section-title">Connect</div>
+            <div class="contact-grid">
+                <div class="ticket">
+                    <div class="ticket-main">
+                        <div class="ticket-title">GITHUB</div>
+                        <div class="ticket-subtitle">@placeholderfornow</div>
+                        <a href="#" class="ticket-link">visit profile →</a>
+                    </div>
+                    <div class="ticket-stub">
+                        <div class="ticket-number">001</div>
+                    </div>
+                </div>
+
+                <div class="ticket">
+                    <div class="ticket-main">
+                        <div class="ticket-title">TWITTER</div>
+                        <div class="ticket-subtitle">@placeholderfornow</div>
+                        <a href="#" class="ticket-link">follow →</a>
+                    </div>
+                    <div class="ticket-stub">
+                        <div class="ticket-number">002</div>
+                    </div>
+                </div>
+
+                <div class="ticket">
+                    <div class="ticket-main">
+                        <div class="ticket-title">DISCORD</div>
+                        <div class="ticket-subtitle">@lapagras</div>
+                        <a href="#" class="ticket-link">add me →</a>
+                    </div>
+                    <div class="ticket-stub">
+                        <div class="ticket-number">003</div>
+                    </div>
+                </div>
+
+                <div class="ticket">
+                    <div class="ticket-main">
+                        <div class="ticket-title">ROBLOX</div>
+                        <div class="ticket-subtitle">@radicnt</div>
+                        <a href="#" class="ticket-link">view profile →</a>
+                    </div>
+                    <div class="ticket-stub">
+                        <div class="ticket-number">004</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-stickies">
+                <div class="sticky blue">
+                    <div class="sticky-title">email me</div>
+                    zavierganymede@gmail.com<br><br>
+                    i usually respond within a day, reach out if you wanna do something legendary together.
+                </div>
+
+                <div class="sticky pink">
+                    <div class="sticky-title">thanks</div>
+                    thanks for checking out my portfolio and projects. hope you found something that makes you ponder about your existence.
+                </div>
+
+                <div class="sticky green">
+                    <div class="sticky-title">built with:</div>
+                    pure HTML, CSS & JS<br>
+                    no frameworks needed, am i tuff? (around 1,500 lines of code 💔)
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // ==================== MODAL ====================
+        const overlay = document.getElementById('overlay');
+        const modal = document.getElementById('modal');
+        const modalClose = document.getElementById('modalClose');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalTags = document.getElementById('modalTags');
+        const modalLink = document.getElementById('modalLink');
+
+        // Add click listeners to all project items
+        document.querySelectorAll('.project-item').forEach(item => {
+            item.addEventListener('click', () => openModal(item));
+        });
+
+        function openModal(element) {
+            modalCategory.textContent = element.dataset.category || '';
+            modalTitle.textContent = element.dataset.title || '';
+            modalDesc.textContent = element.dataset.desc || '';
+            
+            const tags = element.dataset.tags?.split(',') || [];
+            modalTags.innerHTML = tags.map(tag => `<span class="modal-tag">${tag.trim()}</span>`).join('');
+            
+            const link = element.dataset.link;
+            if (link && link !== '#') {
+                modalLink.href = link;
+                modalLink.style.display = 'inline-block';
+            } else {
+                modalLink.style.display = 'none';
+            }
+            
+            overlay.classList.add('active');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            overlay.classList.remove('active');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        overlay.addEventListener('click', closeModal);
+        modalClose.addEventListener('click', closeModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Console easter egg
+        console.log('%cbros being curious, LOL.', 'font-size: 20px; font-weight: bold;');
+        console.log('%cbuilt by Zavier Simmonds', 'color: #888; font-size: 14px;');
+        console.log('%cno frameworks, just me and my brillant mind.', 'color: #666; font-size: 12px;');
+    </script>
+</body>
+</html>
